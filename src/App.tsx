@@ -96,14 +96,25 @@ function App() {
 
   const [count, setCount] = useState(0)
   const [name, setName] = useState("");
-  const [rasa, setRasa] = useState("");
-  const [klasa, setKlasa] = useState("");
-  const [poziom, setPoziom] = useState<number>(0);
-  const [opis, setOpis] = useState("");
-  const [publ, setPubl] = useState(false);
-  const [blad, setBlad] = useState("");
+  const [mail, setMail] = useState("");
+  const [nrtel, setNrtel] = useState("");
+  const [bilet, setBilet] = useState("");
+
   const [Userzy, setUserzy] = useState<InterfaceOsoby>();
 
+  function handleSubmit(event : React.FormEvent<HTMLFormElement>) {
+    setNrtel("+48" + nrtel);
+      event.preventDefault();
+      console.log("Formularz został wysłany!");
+  }
+
+  function reset(){
+     setName("");
+     setMail("");
+     setNrtel("");
+     setBilet("standard");
+  }
+  
 
   return (
     <>
@@ -177,7 +188,9 @@ function App() {
                 Dodaj uczestnika
               </h2>
 
-              <form>
+              <form 
+              onSubmit={handleSubmit}
+              >
 
                 <div className="mb-3">
                   <label className="form-label">
@@ -187,10 +200,44 @@ function App() {
                     type="text"
                     className="form-control is-invalid"
                     placeholder="Jan Kowalski"
+                     value={name}onChange=
+                {(event) => setName(event.target.value)} 
                   />
-                  <div className="invalid-feedback">
+
+                  <label className="form-label">Mail:</label>
+                      <input
+                    type="email"
+                    className="form-control is-invalid"
+                    placeholder="Jan@mail.com"
+                     value={mail}onChange=
+                {(event) => setMail(event.target.value)} 
+                  />
+                  
+                     <label className="form-label">Nr telefonu:</label>
+                      <input
+                    type="tel"
+                    className="form-control is-invalid"
+                    placeholder="+48 123456789"
+                     value={nrtel}onChange=
+                {(event) => setNrtel(event.target.value)} 
+                  />
+                     <label className="form-label">Typ biletu:</label>
+                     <select id="ticketType" 
+                    value={bilet}
+                    onChange={(event) => setBilet(event.target.value)}>
+                  
+                    <option value="standard">Standard</option>
+                    <option value="student">Student</option>
+                    <option value="vip">Vip</option>
+                    <option value="premium">Premium</option>
+                    <option value="speaker">Speaker</option>
+                  </select>
+      <br/>
+                    
+                  {/* <div className="invalid-feedback">
                     Podaj poprawne imię i nazwisko.
-                  </div>
+                  </div> */}
+
                 </div>
 
 
@@ -199,6 +246,7 @@ function App() {
                 <button
                   type="submit"
                   className="btn btn-primary w-100"
+                  onClick={() => reset()}
                 >
                   Dodaj uczestnika
                 </button>
@@ -301,7 +349,7 @@ function App() {
 
 
                 {/* <!-- GUEST 2 --> */}
-                <article className="list-group-item px-0 py-3">
+                {/* <article className="list-group-item px-0 py-3">
 
                   <div className="d-flex align-items-center gap-3">
 
@@ -337,11 +385,11 @@ function App() {
 
                   </div>
 
-                </article>
+                </article> */}
 
 
                 {/* <!-- GUEST 3 --> */}
-                <article className="list-group-item px-0 py-3">
+                {/* <article className="list-group-item px-0 py-3">
 
                   <div className="d-flex align-items-center gap-3">
 
@@ -377,7 +425,7 @@ function App() {
 
                   </div>
 
-                </article>
+                </article> */}
 
               </div>
 

@@ -100,19 +100,69 @@ function App() {
   const [nrtel, setNrtel] = useState("");
   const [bilet, setBilet] = useState("");
 
+  const Guests = [
+  {
+    id: 1,
+    name: "Anna Kowalska",
+    email: "anna@example.com",
+    phone: "+48501123456",
+    ticketType: "standard",
+  },
+  {
+    id: 2,
+    name: "Jan Nowak",
+    email: "jan@example.com",
+    phone: "+48602123456",
+    ticketType: "vip",
+  },
+  {
+    id: 3,
+    name: "Maria Wiśniewska",
+    email: "maria@example.com",
+    phone: "+48603123456",
+    ticketType: "student",
+  },
+];
+
+
+
   const [Userzy, setUserzy] = useState<InterfaceOsoby>();
+
+
 
   function handleSubmit(event : React.FormEvent<HTMLFormElement>) {
     setNrtel("+48" + nrtel);
+    let czymoznadodac = false;
+    if(name != "" || name.length > 3){
+      let pomocnicza;
+      pomocnicza = name.split(" ");
+      console.log(pomocnicza);
+      let z1= pomocnicza[0].at(0) ?? " " ;
+      let z2 = pomocnicza[0].at(0)?? " ".toUpperCase;
+      let z3= pomocnicza[1].at(0) ?? " " ;
+      let z4 = pomocnicza[1].at(0)?? " ".toUpperCase;
+
+      if(z1 == z2 || z3 == z4)
+      {
+        console.log("z name wszystko ok");
+      }
+    }
+    else if(mail.includes("@")){
+      console.log("z mailem wszystko ok");
+    }else if(nrtel.split(" ").length ==12 || nrtel.split(" ").length == 9){
+      console.log("z numerem telefonu wszystko ok");
+    }
+
+
       event.preventDefault();
       console.log("Formularz został wysłany!");
   }
 
   function reset(){
-     setName("");
-     setMail("");
-     setNrtel("");
-     setBilet("standard");
+    //  setName("");
+    //  setMail("");
+    //  setNrtel("");
+    //  setBilet("standard");
   }
   
 

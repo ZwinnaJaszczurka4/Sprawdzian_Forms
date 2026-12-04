@@ -1,3 +1,8 @@
+import { useState, type SetStateAction } from 'react'
+import heroImg from './assets/hero.png'
+import reactLogo from './assets/react.svg'
+import viteLogo from './assets/vite.svg'
+import './App.css'
 import 'bootstrap/dist/css/bootstrap.min.css'
 import './App.css'
 
@@ -25,7 +30,81 @@ const initialGuests = [
   },
 ];
 
+
+interface InterfaceOsoby{
+  id: number,
+  name: string,
+  email: string,
+  phone: string,
+  ticketType: string
+}
+
+function GuestUser({id, name, email, phone, ticketType} : InterfaceOsoby){
+  
+  let inicjaly = " ";
+  let operacja: string[];
+  operacja = name.split(" ") 
+
+  let znak1 = operacja[0].at(0) ?? " ";
+  let znak2 = operacja[1].at(0) ?? " ";
+  inicjaly = znak1+ znak2;
+
+
+  return (
+      <article className="list-group-item px-0 py-3">
+
+                  <div className="d-flex align-items-center gap-3">
+
+                    <div className="guest-avatar">
+                      {inicjaly}
+                    </div>
+
+                    <div className="flex-grow-1">
+                      <div className="fw-semibold">
+                        {name}
+                      </div>
+                      <div className="small text-secondary">
+                        {email}
+                      </div>
+                      <div className="small text-secondary">
+                        {phone}
+                      </div>
+                    </div>
+
+                    <div className="text-end">
+                      <span className="badge bg-primary">
+                        {ticketType}
+                      </span>
+                      <div className="mt-2">
+                        <button
+                          className="btn btn-sm btn-outline-danger"
+                          type="button"
+                        >
+                          Usuń
+                        </button>
+                      </div>
+                    </div>
+
+                  </div>
+
+                </article>
+  )
+}
+
+
 function App() {
+
+  const [count, setCount] = useState(0)
+  const [name, setName] = useState("");
+  const [rasa, setRasa] = useState("");
+  const [klasa, setKlasa] = useState("");
+  const [poziom, setPoziom] = useState<number>(0);
+  const [opis, setOpis] = useState("");
+  const [publ, setPubl] = useState(false);
+  const [blad, setBlad] = useState("");
+  const [Userzy, setUserzy] = useState<InterfaceOsoby>();
+
+
   return (
     <>
       {/* <!-- NAVBAR --> */}
@@ -35,7 +114,9 @@ function App() {
             Event Guest Manager
           </span>
           <span id="authorName" className="text-white-50">
-            NAZWISKO IMIĘ
+              <input type="text" id="imie"  required value={name} onChange= {(event) => setName(event.target.value)} 
+        // {handleChange}
+        />
           </span>
         </div>
       </nav>
@@ -175,7 +256,12 @@ function App() {
               <div className="list-group list-group-flush">
 
                 {/* <!-- GUEST 1 --> */}
-                <article className="list-group-item px-0 py-3">
+
+                {
+                  initialGuests.map((i) => 
+                  <GuestUser key = {i.id} id= {i.id} name={i.name} email={i.email} phone={i.phone} ticketType={i.ticketType}/> )
+                }
+                {/* <article className="list-group-item px-0 py-3">
 
                   <div className="d-flex align-items-center gap-3">
 
@@ -211,7 +297,7 @@ function App() {
 
                   </div>
 
-                </article>
+                </article> */}
 
 
                 {/* <!-- GUEST 2 --> */}

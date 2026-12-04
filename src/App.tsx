@@ -99,6 +99,8 @@ function App() {
   const [mail, setMail] = useState("");
   const [nrtel, setNrtel] = useState("");
   const [bilet, setBilet] = useState("");
+  const [blad, setBlad] = useState("");
+  const [bledy, czySabledy] = useState(0);
 
   const Guests = [
   {
@@ -133,7 +135,7 @@ function App() {
   function handleSubmit(event : React.FormEvent<HTMLFormElement>) {
     setNrtel("+48" + nrtel);
     let czymoznadodac = false;
-    if(name != "" || name.length > 3){
+    if(name != "" && name.length > 3){
       let pomocnicza;
       pomocnicza = name.split(" ");
       console.log(pomocnicza);
@@ -142,20 +144,31 @@ function App() {
       let z3= pomocnicza[1].at(0) ?? " " ;
       let z4 = pomocnicza[1].at(0)?? " ".toUpperCase;
 
-      if(z1 == z2 || z3 == z4)
+      if(z1 == z2 && z3 == z4)
       {
         console.log("z name wszystko ok");
+      }else{
+        setBlad("blad w imieniu i nazwisku");
+        czySabledy(1);
       }
     }
-    else if(mail.includes("@")){
-      console.log("z mailem wszystko ok");
-    }else if(nrtel.split(" ").length ==12 || nrtel.split(" ").length == 9){
-      console.log("z numerem telefonu wszystko ok");
+    else if(!mail.includes("@")){
+      setBlad("blad w formacie maila!");
+      czySabledy(1);
+    }else if(nrtel.split(" ").length !=12 || nrtel.split(" ").length != 9){
+      setBlad("blad w numerze");
+      czySabledy(1);
+    }else{
+      czymoznadodac = true;
     }
 
-
-      event.preventDefault();
+    if(czymoznadodac){
       console.log("Formularz został wysłany!");
+    }else{
+      console.log("zle");
+    }
+      event.preventDefault();
+      
   }
 
   function reset(){
@@ -275,6 +288,14 @@ function App() {
                      <select id="ticketType" 
                     value={bilet}
                     onChange={(event) => setBilet(event.target.value)}>
+
+                      
+                      <br/>
+                        {bledy == 1 &&
+                        
+                          <div>{blad}</div>
+                        }
+                      
                   
                     <option value="standard">Standard</option>
                     <option value="student">Student</option>

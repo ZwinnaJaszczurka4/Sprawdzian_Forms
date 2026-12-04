@@ -94,7 +94,7 @@ function GuestUser({id, name, email, phone, ticketType} : InterfaceOsoby){
 
 function App() {
 
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(3)
   const [name, setName] = useState("");
   const [mail, setMail] = useState("");
   const [nrtel, setNrtel] = useState("");
@@ -128,7 +128,7 @@ function App() {
 
 
 
-  const [Userzy, setUserzy] = useState<InterfaceOsoby>();
+  const [Userzy, setUserzy] = useState(Guests);
 
 
 
@@ -155,7 +155,7 @@ function App() {
     else if(!mail.includes("@")){
       setBlad("blad w formacie maila!");
       czySabledy(1);
-    }else if(nrtel.split(" ").length !=12 || nrtel.split(" ").length != 9){
+    }else if(nrtel.split(" ").length !=13 || nrtel.split(" ").length != 9){
       setBlad("blad w numerze");
       czySabledy(1);
     }else{
@@ -164,6 +164,9 @@ function App() {
 
     if(czymoznadodac){
       console.log("Formularz został wysłany!");
+      Guests.push({id: 5, name: name, email: mail, phone: nrtel, ticketType: bilet});
+      setUserzy(Guests);
+      console.log(Guests);
     }else{
       console.log("zle");
     }
@@ -377,7 +380,7 @@ function App() {
                 {/* <!-- GUEST 1 --> */}
 
                 {
-                  initialGuests.map((i) => 
+                  Guests.map((i) => 
                   <GuestUser key = {i.id} id= {i.id} name={i.name} email={i.email} phone={i.phone} ticketType={i.ticketType}/> )
                 }
                 {/* <article className="list-group-item px-0 py-3">

@@ -101,6 +101,7 @@ function App() {
   const [bilet, setBilet] = useState("");
   const [blad, setBlad] = useState("");
   const [bledy, czySabledy] = useState(0);
+  const [errors, setErrors] = useState<Record<string, string>>({});
 
   const [formData, setFormData] = useState({
     name: "",
@@ -110,6 +111,100 @@ function App() {
   });
 
 
+
+  function validateEmail(mail: string){
+
+    let czydobry = false;
+    if(mail.includes("@")){
+      czydobry = true
+    }else{
+      czydobry = false;
+    }
+
+
+    return czydobry;
+  }
+
+  function validateNumer(num: string){
+
+    // WROCIC I SPRAWDZIC CZY TO NAPEWNO DZIALA
+    let czydobry = false;
+
+    let wyczyszczony = num.replaceAll(" ", "");
+    if(wyczyszczony.length != 9 && wyczyszczony.length != 13){
+      return czydobry;
+    }
+    console.log("NUM Z VALIDATENUMRE:" + wyczyszczony);
+    if(!wyczyszczony.includes("+") && wyczyszczony.length == 9){
+      console.log("num  przed dodaniu +48" + wyczyszczony);
+      // wyczyszczony = "+48" + wyczyszczony;
+      // console.log("num  po dodaniu +48" + wyczyszczony);
+  
+    }
+    
+
+  
+
+
+    return czydobry;
+  }
+
+  function validateForm(name: string, email: string, phone: string, ticketType: string) {
+    // setNrtel("+48" + nrtel);
+    // do przebudowania warunki bo balagan i niewiem ocochodzi
+
+
+    // const errory = [];
+    const errors: Record<string, string> = {};
+    // pomocnicze do sprawdzania czy pierwszas litera imienia i nazwiska duza
+    let pomocnicza = name.split(" ");
+
+
+    //walidacja imienia i nazwiska
+    if (name.length == 0 || name.length < 3) {
+      errors.name = "Imię i nazwisko musi mieć co najmniej 3 znaki";
+    } else if ((pomocnicza[0].at(0) ?? " ") != (pomocnicza[0].at(0) ?? " ").toUpperCase() || (pomocnicza[1].at(0) ?? " ") != (pomocnicza[1].at(0) ?? " ").toUpperCase()) {
+      errors.name = "Imię i nazwisko musi zaczynać się z wielkiej litery";
+    }
+
+
+    //walidacja maila
+    if(!validateEmail(email)){
+      errors.mail = "Email jest w niepoprawnym formacie";
+    }
+
+    //walidacja numeru
+    console.log("validatenumerwynik: " + validateNumer(phone));
+    if(validateNumer(phone) == false){
+      errors.numer = "Numer jest w niepoprawnym formacie";
+    }
+
+    //walidacja rodzaju
+    if(ticketType == "nic" || ticketType == ""){
+      errors.ticketType = "Nie wybrano rodzaju biletu";
+    }
+    
+ 
+
+    console.log("name: " + name + " mail: " + mail + " nrtel: " + nrtel + " bilet: " + bilet);
+   
+    return errors;
+
+  }
+
+  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    const bledywalidacji = validateForm(name, mail, nrtel, bilet);
+    setErrors(bledywalidacji);
+
+    if (Object.keys(bledywalidacji).length > 0) {
+      console.error("formularz ma bledy");
+      return;
+    }
+
+    console.log("Formularz bez bledy");
+  }
 
 
   const Guests = [
@@ -142,49 +237,6 @@ function App() {
 
 
 
-  function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
-    setNrtel("+48" + nrtel);
-    // do przebudowania warunki bo balagan i niewiem ocochodzi
-    let czymoznadodac = false;
-    if (name != "" && name.length > 3) {
-      let pomocnicza;
-      pomocnicza = name.split(" ");
-      console.log(pomocnicza);
-      let z1 = pomocnicza[0].at(0) ?? " ";
-      let z2 = pomocnicza[0].at(0) ?? " ".toUpperCase;
-      let z3 = pomocnicza[1].at(0) ?? " ";
-      let z4 = pomocnicza[1].at(0) ?? " ".toUpperCase;
-
-      if (z1 == z2 && z3 == z4) {
-        console.log("z name wszystko ok");
-      } else {
-        setBlad("blad w imieniu i nazwisku");
-        czySabledy(1);
-      }
-    }
-    else if (!mail.includes("@")) {
-      setBlad("blad w formacie maila!");
-      czySabledy(1);
-    } else if (nrtel.split(" ").length != 13 || nrtel.split(" ").length != 9) {
-      setBlad("blad w numerze");
-      czySabledy(1);
-    } else {
-      czymoznadodac = true;
-    }
-
-    if (czymoznadodac) {
-      console.log("Formularz został wysłany!");
-      Guests.push({ id: 5, name: name, email: mail, phone: nrtel, ticketType: bilet });
-      setUserzy(Guests);
-      console.log(Guests);
-    } else {
-      console.log("zle");
-    }
-
-    // zad 2. 4
-    event.preventDefault();
-
-  }
 
   function reset() {
     //  setName("");
@@ -276,42 +328,74 @@ function App() {
                   </label>
                   <input
                     type="text"
-                    className="form-control is-invalid"
+                   className={errors.name ?
+                      "form-control is-invalid" : "form-control is-valid"
+                    }
                     placeholder="Jan Kowalski"
                     value={name} onChange=
                     {(event) => setName(event.target.value)}
                   />
+                  {errors.name && (
+                    <p className="invalid-feedback">
+                      {errors.name}
+                    </p>
+                  )}
 
                   <label className="form-label">Mail:</label>
                   <input
-                    type="email"
-                    className="form-control is-invalid"
+                    // type="email"
+                    type="text"
+                    
+                    // MOZE DODAC STAN ZEBY DOMYSLNIE NIE BYLO ZIELONEGO PTASZKA
+                    className={errors.mail ?
+                      "form-control is-invalid" : "form-control is-valid"
+                    }
                     placeholder="Jan@mail.com"
                     value={mail} onChange=
                     {(event) => setMail(event.target.value)}
                   />
+                   {errors.mail && (
+                    <p className="invalid-feedback">
+                      {errors.mail}
+                    </p>
+                  )}
 
                   <label className="form-label">Nr telefonu:</label>
                   <input
                     type="tel"
-                    className="form-control is-invalid"
+                    className={errors.numer ?
+                      "form-control is-invalid" : "form-control is-valid"
+                    }
                     placeholder="+48 123456789"
                     value={nrtel} onChange=
                     {(event) => setNrtel(event.target.value)}
                   />
-                  <label className="form-label">Typ biletu:</label>
+
+                   {errors.numer && (
+                    <p className="invalid-feedback">
+                      {errors.numer}
+                    </p>
+                  )}
+                  <label 
+                  className="form-label"
+                  >Typ biletu:</label><br/>
                   <select id="ticketType"
                     value={bilet}
-                    onChange={(event) => setBilet(event.target.value)}>
-
+                    onChange={(event) => setBilet(event.target.value)} 
+                    className={
+                      errors.ticketType ?
+                      "form-select is-invalid" :
+                      "form-select is-valid"}
+                    >
+                   
 
                     <br />
-                    {bledy == 1 &&
+                    {/* {bledy == 1 &&
 
                       <div>{blad}</div>
-                    }
+                    } */}
 
-
+                    <option value="nic">----------</option>
                     <option value="standard">Standard</option>
                     <option value="student">Student</option>
                     <option value="vip">Vip</option>
@@ -319,6 +403,11 @@ function App() {
                     <option value="speaker">Speaker</option>
                   </select>
                   <br />
+                   {errors.ticketType && (
+                    <p className="invalid-feedback">
+                      {errors.ticketType}
+                    </p>
+                  )}
 
                   {/* <div className="invalid-feedback">
                     Podaj poprawne imię i nazwisko.

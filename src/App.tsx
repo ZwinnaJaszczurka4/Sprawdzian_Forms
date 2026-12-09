@@ -103,6 +103,31 @@ function App() {
   const [bledy, czySabledy] = useState(0);
   const [errors, setErrors] = useState<Record<string, string>>({});
 
+  const [zarejestrowani, setZarejestrowani] = useState([
+
+    {
+      id: 1,
+      name: "Anna Kowalska",
+      email: "anna@example.com",
+      phone: "+48501123456",
+      ticketType: "standard",
+    },
+    {
+      id: 2,
+      name: "Jan Nowak",
+      email: "jan@example.com",
+      phone: "+48602123456",
+      ticketType: "vip",
+    },
+    {
+      id: 3,
+      name: "Maria Wiśniewska",
+      email: "maria@example.com",
+      phone: "+48603123456",
+      ticketType: "student",
+    },
+  ]);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -112,12 +137,12 @@ function App() {
 
 
 
-  function validateEmail(mail: string){
+  function validateEmail(mail: string) {
 
     let czydobry = false;
-    if(mail.includes("@")){
+    if (mail.includes("@")) {
       czydobry = true
-    }else{
+    } else {
       czydobry = false;
     }
 
@@ -125,25 +150,26 @@ function App() {
     return czydobry;
   }
 
-  function validateNumer(num: string){
+  function validateNumer(num: string) {
 
     // WROCIC I SPRAWDZIC CZY TO NAPEWNO DZIALA
-    let czydobry = false;
+    let czydobry = true;
 
-    let wyczyszczony = num.replaceAll(" ", "");
-    if(wyczyszczony.length != 9 && wyczyszczony.length != 13){
-      return czydobry;
-    }
-    console.log("NUM Z VALIDATENUMRE:" + wyczyszczony);
-    if(!wyczyszczony.includes("+") && wyczyszczony.length == 9){
-      console.log("num  przed dodaniu +48" + wyczyszczony);
-      // wyczyszczony = "+48" + wyczyszczony;
-      // console.log("num  po dodaniu +48" + wyczyszczony);
-  
-    }
-    
+    // let wyczyszczony = num.replaceAll(" ", "");
+    // if (wyczyszczony.length != 9 && wyczyszczony.length != 13) {
+    //   return czydobry;
+    // }
+    // console.log("NUM Z VALIDATENUMRE:" + wyczyszczony);
+    // if (!wyczyszczony.includes("+") && wyczyszczony.length == 9) {
+    //   console.log("num  przed dodaniu +48" + wyczyszczony);
 
-  
+    //   // wyczyszczony = "+48" + wyczyszczony;
+    //   // console.log("num  po dodaniu +48" + wyczyszczony);
+
+    // }
+
+
+
 
 
     return czydobry;
@@ -169,25 +195,25 @@ function App() {
 
 
     //walidacja maila
-    if(!validateEmail(email)){
+    if (!validateEmail(email)) {
       errors.mail = "Email jest w niepoprawnym formacie";
     }
 
     //walidacja numeru
     console.log("validatenumerwynik: " + validateNumer(phone));
-    if(validateNumer(phone) == false){
+    if (validateNumer(phone) == false) {
       errors.numer = "Numer jest w niepoprawnym formacie";
     }
 
     //walidacja rodzaju
-    if(ticketType == "nic" || ticketType == ""){
+    if (ticketType == "nic" || ticketType == "") {
       errors.ticketType = "Nie wybrano rodzaju biletu";
     }
-    
- 
+
+
 
     console.log("name: " + name + " mail: " + mail + " nrtel: " + nrtel + " bilet: " + bilet);
-   
+
     return errors;
 
   }
@@ -203,39 +229,34 @@ function App() {
       return;
     }
 
+
     console.log("Formularz bez bledy");
+    Zarejestruj(name, mail, nrtel, bilet);
   }
 
-
-  const Guests = [
-    {
-      id: 1,
-      name: "Anna Kowalska",
-      email: "anna@example.com",
-      phone: "+48501123456",
-      ticketType: "standard",
-    },
-    {
-      id: 2,
-      name: "Jan Nowak",
-      email: "jan@example.com",
-      phone: "+48602123456",
-      ticketType: "vip",
-    },
-    {
-      id: 3,
-      name: "Maria Wiśniewska",
-      email: "maria@example.com",
-      phone: "+48603123456",
-      ticketType: "student",
-    },
-  ];
+  const [ktoryId, setID] = useState(3);
 
 
 
-  const [Userzy, setUserzy] = useState(Guests);
+  // const [Userzy, setUserzy] = useState(Guests);
 
 
+  function Zarejestruj(name: string, email: string, phone: string, ticketType: string) {
+    setID(ktoryId+1);
+    setZarejestrowani((prevState) =>
+      
+      [...prevState,
+      {
+          id: ktoryId,
+      name: name,
+      email: email,
+      phone: phone,
+      ticketType: ticketType,
+      }
+      ])
+
+
+  }
 
 
   function reset() {
@@ -328,7 +349,7 @@ function App() {
                   </label>
                   <input
                     type="text"
-                   className={errors.name ?
+                    className={errors.name ?
                       "form-control is-invalid" : "form-control is-valid"
                     }
                     placeholder="Jan Kowalski"
@@ -345,7 +366,7 @@ function App() {
                   <input
                     // type="email"
                     type="text"
-                    
+
                     // MOZE DODAC STAN ZEBY DOMYSLNIE NIE BYLO ZIELONEGO PTASZKA
                     className={errors.mail ?
                       "form-control is-invalid" : "form-control is-valid"
@@ -354,7 +375,7 @@ function App() {
                     value={mail} onChange=
                     {(event) => setMail(event.target.value)}
                   />
-                   {errors.mail && (
+                  {errors.mail && (
                     <p className="invalid-feedback">
                       {errors.mail}
                     </p>
@@ -371,23 +392,23 @@ function App() {
                     {(event) => setNrtel(event.target.value)}
                   />
 
-                   {errors.numer && (
+                  {errors.numer && (
                     <p className="invalid-feedback">
                       {errors.numer}
                     </p>
                   )}
-                  <label 
-                  className="form-label"
-                  >Typ biletu:</label><br/>
+                  <label
+                    className="form-label"
+                  >Typ biletu:</label><br />
                   <select id="ticketType"
                     value={bilet}
-                    onChange={(event) => setBilet(event.target.value)} 
+                    onChange={(event) => setBilet(event.target.value)}
                     className={
                       errors.ticketType ?
-                      "form-select is-invalid" :
-                      "form-select is-valid"}
-                    >
-                   
+                        "form-select is-invalid" :
+                        "form-select is-valid"}
+                  >
+
 
                     <br />
                     {/* {bledy == 1 &&
@@ -403,7 +424,7 @@ function App() {
                     <option value="speaker">Speaker</option>
                   </select>
                   <br />
-                   {errors.ticketType && (
+                  {errors.ticketType && (
                     <p className="invalid-feedback">
                       {errors.ticketType}
                     </p>
@@ -481,7 +502,7 @@ function App() {
                 {/* <!-- GUEST 1 --> */}
 
                 {
-                  Guests.map((i) =>
+                  zarejestrowani.map((i) =>
                     <GuestUser key={i.id} id={i.id} name={i.name} email={i.email} phone={i.phone} ticketType={i.ticketType} />)
                 }
                 {/* <article className="list-group-item px-0 py-3">

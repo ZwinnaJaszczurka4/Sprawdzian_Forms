@@ -128,6 +128,10 @@ function App() {
     },
   ]);
 
+  const [dostepneMiejsca, setDostepneMiejsca] = useState(7);
+  const [zajeteMiejsca, setZajeteMiejsca] = useState(3);
+  const [czyLimit, setLimit] = useState(false);
+
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -230,8 +234,22 @@ function App() {
     }
 
 
+    // dodac limit dodanych kont do 10 
+    // przy dobiciu zajete do 10 zablokowac opcje rejestracji
+
     console.log("Formularz bez bledy");
-    Zarejestruj(name, mail, nrtel, bilet);
+
+    if (zajeteMiejsca == 10) {    
+        console.log("osiagnieto limit uzytkownikow!");
+      setLimit(true);
+
+    }else{
+
+      Zarejestruj(name, mail, nrtel, bilet);
+      setDostepneMiejsca(dostepneMiejsca - 1);
+      setZajeteMiejsca(zajeteMiejsca + 1);
+    }
+
   }
 
   const [ktoryId, setID] = useState(3);
@@ -242,16 +260,16 @@ function App() {
 
 
   function Zarejestruj(name: string, email: string, phone: string, ticketType: string) {
-    setID(ktoryId+1);
+    setID(ktoryId + 1);
     setZarejestrowani((prevState) =>
-      
+
       [...prevState,
       {
-          id: ktoryId,
-      name: name,
-      email: email,
-      phone: phone,
-      ticketType: ticketType,
+        id: ktoryId,
+        name: name,
+        email: email,
+        phone: phone,
+        ticketType: ticketType,
       }
       ])
 
@@ -301,7 +319,8 @@ function App() {
                 Zarejestrowani uczestnicy
               </div>
               <div className="display-6 fw-bold">
-                3 <span className="fs-6 text-secondary">/ 10</span>
+                {zajeteMiejsca}
+                <span className="fs-6 text-secondary">/ 10</span>
               </div>
             </div>
           </div>
@@ -312,7 +331,7 @@ function App() {
                 Wolne miejsca
               </div>
               <div className="display-6 fw-bold text-success">
-                7
+                {dostepneMiejsca}
               </div>
             </div>
           </div>
@@ -338,6 +357,7 @@ function App() {
               <h2 className="h5 fw-bold mb-3">
                 Dodaj uczestnika
               </h2>
+              {czyLimit ==false :
 
               <form
                 onSubmit={handleSubmit}
@@ -447,7 +467,9 @@ function App() {
                   Dodaj uczestnika
                 </button>
 
-              </form>
+              </form> ? <div className="invalid-feedback">Osiagnieto limit</div>
+              }
+              
             </section>
           </div>
 
